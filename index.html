@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vray UI - 组件库演示</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background-color: #f9fafb;
+      line-height: 1.6;
+    }
+    
+    .demo-section {
+      background: white;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    
+    .demo-section h2 {
+      margin-top: 0;
+      color: #111827;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 0.5rem;
+    }
+    
+    .demo-section h3 {
+      color: #374151;
+      margin-top: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .demo-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .demo-label {
+      font-size: 0.875rem;
+      color: #6b7280;
+      font-weight: 500;
+    }
+    
+    .demo-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    
+    .demo-form {
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .demo-radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .demo-horizontal {
+      flex-direction: row;
+      gap: 1rem;
+    }
+    
+    .toast-demo-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .header h1 {
+      color: #111827;
+      margin-bottom: 0.5rem;
+    }
+    
+    .header p {
+      color: #6b7280;
+      font-size: 1.125rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🌊 Vray UI 组件库</h1>
+    <p>基于 Web Components 的现代化组件库</p>
+  </div>
+  
+  <!-- 按钮组件 -->
+  <div class="demo-section">
+    <h2>按钮组件 (Button)</h2>
+    
+    <h3>不同变体</h3>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">Primary</div>
+        <vray-button type="primary">主要按钮</vray-button>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Secondary</div>
+        <vray-button type="default">次要按钮</vray-button>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Success</div>
+        <vray-button type="success">成功按钮</vray-button>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Warning</div>
+        <vray-button type="warning">警告按钮</vray-button>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Error</div>
+        <vray-button type="error">错误按钮</vray-button>
+      </div>
+    </div>
+    
+    <h3>不同尺寸</h3>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">Small</div>
+        <vray-button size="small">小按钮</vray-button>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Medium</div>
+        <vray-button size="medium">中按钮</vray-button>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Large</div>
+        <vray-button size="large">大按钮</vray-button>
+      </div>
+    </div>
+    
+    <h3>状态</h3>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">Disabled</div>
+        <vray-button disabled>禁用按钮</vray-button>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Loading</div>
+        <vray-button loading>加载中</vray-button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 输入框组件 -->
+  <div class="demo-section">
+    <h2>输入框组件 (Input)</h2>
+    
+    <h3>基础输入框</h3>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">Text Input</div>
+        <vray-input type="text" placeholder="请输入文本"></vray-input>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Email Input</div>
+        <vray-input type="email" placeholder="请输入邮箱"></vray-input>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Password Input</div>
+        <vray-input type="password" placeholder="请输入密码"></vray-input>
+      </div>
+    </div>
+    
+    <h3>带标签的输入框</h3>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <vray-input label="用户名" type="text" placeholder="请输入用户名"></vray-input>
+      </div>
+      <div class="demo-item">
+        <vray-input label="邮箱地址" type="email" placeholder="请输入邮箱"></vray-input>
+      </div>
+    </div>
+    
+    <h3>不同尺寸</h3>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">Small</div>
+        <vray-input size="small" placeholder="小尺寸输入框"></vray-input>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Medium</div>
+        <vray-input size="medium" placeholder="中尺寸输入框"></vray-input>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Large</div>
+        <vray-input size="large" placeholder="大尺寸输入框"></vray-input>
+      </div>
+    </div>
+    
+    <h3>状态</h3>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">Disabled</div>
+        <vray-input disabled placeholder="禁用状态"></vray-input>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Readonly</div>
+        <vray-input readonly value="只读状态"></vray-input>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Error</div>
+        <vray-input error="请输入有效的邮箱地址" placeholder="错误状态"></vray-input>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 选择框组件 -->
+  <div class="demo-section">
+    <h2>选择框组件 (Select)</h2>
+    
+    <h3>基础选择框</h3>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">Single Select</div>
+        <vray-select id="demo-select" placeholder="请选择选项"></vray-select>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">With Label</div>
+        <vray-select label="城市" placeholder="请选择城市"></vray-select>
+      </div>
+    </div>
+    
+    <h3>多选模式</h3>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">Multiple Select</div>
+        <vray-select multiple placeholder="请选择多个选项"></vray-select>
+      </div>
+    </div>
+    
+    <h3>不同尺寸</h3>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">Small</div>
+        <vray-select size="sm" placeholder="小尺寸选择框"></vray-select>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Medium</div>
+        <vray-select size="md" placeholder="中尺寸选择框"></vray-select>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Large</div>
+        <vray-select size="lg" placeholder="大尺寸选择框"></vray-select>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 复选框组件 -->
+  <div class="demo-section">
+    <h2>复选框组件 (Checkbox)</h2>
+    
+    <h3>基础复选框</h3>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">Default</div>
+        <vray-checkbox label="同意用户协议"></vray-checkbox>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Checked</div>
+        <vray-checkbox checked label="已选中"></vray-checkbox>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Indeterminate</div>
+        <vray-checkbox indeterminate label="部分选中"></vray-checkbox>
+      </div>
+    </div>
+    
+    <h3>不同尺寸</h3>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">Small</div>
+        <vray-checkbox size="sm" label="小尺寸"></vray-checkbox>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Medium</div>
+        <vray-checkbox size="md" label="中尺寸"></vray-checkbox>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Large</div>
+        <vray-checkbox size="lg" label="大尺寸"></vray-checkbox>
+      </div>
+    </div>
+    
+    <h3>状态</h3>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">Disabled</div>
+        <vray-checkbox disabled label="禁用状态"></vray-checkbox>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Disabled Checked</div>
+        <vray-checkbox disabled checked label="禁用已选中"></vray-checkbox>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 单选框组件 -->
+  <div class="demo-section">
+    <h2>单选框组件 (Radio)</h2>
+    
+    <h3>基础单选框组</h3>
+    <div class="demo-radio-group">
+      <div class="demo-label">选择性别：</div>
+      <vray-radio name="gender" value="male" label="男"></vray-radio>
+      <vray-radio name="gender" value="female" label="女"></vray-radio>
+      <vray-radio name="gender" value="other" label="其他"></vray-radio>
+    </div>
+    
+    <h3>水平排列</h3>
+    <div class="demo-radio-group demo-horizontal">
+      <div class="demo-label">选择主题：</div>
+      <vray-radio name="theme" value="light" checked label="浅色"></vray-radio>
+      <vray-radio name="theme" value="dark" label="深色"></vray-radio>
+      <vray-radio name="theme" value="auto" label="自动"></vray-radio>
+    </div>
+    
+    <h3>不同尺寸</h3>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">Small</div>
+        <vray-radio size="sm" name="size-demo-sm" label="小尺寸"></vray-radio>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Medium</div>
+        <vray-radio size="md" name="size-demo-md" label="中尺寸"></vray-radio>
+      </div>
+      <div class="demo-item">
+        <div class="demo-label">Large</div>
+        <vray-radio size="lg" name="size-demo-lg" label="大尺寸"></vray-radio>
+      </div>
+    </div>
+    
+    <h3>使用 Radio Group</h3>
+    <vray-radio-group name="language" value="javascript">
+      <vray-radio value="javascript" label="JavaScript"></vray-radio>
+      <vray-radio value="typescript" label="TypeScript"></vray-radio>
+      <vray-radio value="python" label="Python"></vray-radio>
+      <vray-radio value="java" label="Java"></vray-radio>
+    </vray-radio-group>
+  </div>
+  
+  <!-- 模态框组件 -->
+  <div class="demo-section">
+    <h2>模态框组件 (Modal)</h2>
+    
+    <h3>基础模态框</h3>
+    <div class="demo-actions">
+      <vray-button id="open-modal-sm" variant="primary">打开小模态框</vray-button>
+      <vray-button id="open-modal-md" variant="secondary">打开中模态框</vray-button>
+      <vray-button id="open-modal-lg" variant="success">打开大模态框</vray-button>
+      <vray-button id="open-modal-no-close" variant="warning">不可关闭模态框</vray-button>
+    </div>
+    
+    <!-- 模态框实例 -->
+    <vray-modal id="modal-sm" size="sm">
+      <h3>小模态框</h3>
+      <p>这是一个小尺寸的模态框示例。</p>
+      <div style="margin-top: 1rem;">
+        <vray-button id="close-modal-sm" variant="primary">确定</vray-button>
+      </div>
+    </vray-modal>
+    
+    <vray-modal id="modal-md" size="md">
+      <h3>中模态框</h3>
+      <p>这是一个中等尺寸的模态框示例，包含更多内容。</p>
+      <div class="demo-form">
+        <vray-input label="姓名" placeholder="请输入姓名"></vray-input>
+        <vray-input label="邮箱" type="email" placeholder="请输入邮箱"></vray-input>
+        <div style="display: flex; gap: 0.5rem;">
+          <vray-button id="close-modal-md" variant="primary">保存</vray-button>
+          <vray-button variant="secondary">取消</vray-button>
+        </div>
+      </div>
+    </vray-modal>
+    
+    <vray-modal id="modal-lg" size="lg">
+      <h3>大模态框</h3>
+      <p>这是一个大尺寸的模态框示例，可以容纳更复杂的内容。</p>
+      <div style="margin: 1rem 0;">
+        <h4>选择你喜欢的技术：</h4>
+        <vray-checkbox label="React"></vray-checkbox>
+        <vray-checkbox label="Vue"></vray-checkbox>
+        <vray-checkbox label="Angular"></vray-checkbox>
+        <vray-checkbox label="Svelte"></vray-checkbox>
+      </div>
+      <div style="margin-top: 1rem;">
+        <vray-button id="close-modal-lg" variant="success">完成</vray-button>
+      </div>
+    </vray-modal>
+    
+    <vray-modal id="modal-no-close" closable="false" mask-closable="false">
+      <h3>重要提示</h3>
+      <p>这个模态框不能通过点击遮罩或关闭按钮关闭，只能通过下面的按钮关闭。</p>
+      <div style="margin-top: 1rem;">
+        <vray-button id="force-close-modal" variant="error">强制关闭</vray-button>
+      </div>
+    </vray-modal>
+  </div>
+  
+  <!-- 通知组件 -->
+  <div class="demo-section">
+    <h2>通知组件 (Toast)</h2>
+    
+    <h3>不同类型的通知</h3>
+    <div class="toast-demo-buttons">
+      <vray-button id="show-success-toast" variant="success">成功通知</vray-button>
+      <vray-button id="show-error-toast" variant="error">错误通知</vray-button>
+      <vray-button id="show-warning-toast" variant="warning">警告通知</vray-button>
+      <vray-button id="show-info-toast" variant="secondary">信息通知</vray-button>
+    </div>
+    
+    <h3>带标题的通知</h3>
+    <div class="toast-demo-buttons">
+      <vray-button id="show-title-toast" variant="primary">带标题通知</vray-button>
+      <vray-button id="show-long-toast" variant="secondary">长时间通知</vray-button>
+      <vray-button id="show-no-close-toast" variant="warning">不可关闭通知</vray-button>
+    </div>
+    
+    <h3>不同位置</h3>
+    <div class="toast-demo-buttons">
+      <vray-button id="show-top-left-toast">左上角</vray-button>
+      <vray-button id="show-top-center-toast">顶部中央</vray-button>
+      <vray-button id="show-bottom-left-toast">左下角</vray-button>
+      <vray-button id="show-bottom-center-toast">底部中央</vray-button>
+    </div>
+    
+    <h3>批量操作</h3>
+    <div class="toast-demo-buttons">
+      <vray-button id="show-multiple-toasts" variant="primary">显示多个通知</vray-button>
+      <vray-button id="clear-all-toasts" variant="error">清除所有通知</vray-button>
+    </div>
+  </div>
+
+  <!-- 徽章组件 -->
+  <div class="demo-section">
+    <h2>徽章组件 (Badge)</h2>
+    
+    <h3>基础徽章</h3>
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">不同变体</div>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <vray-badge variant="primary">Primary</vray-badge>
+          <vray-badge variant="secondary">Secondary</vray-badge>
+          <vray-badge variant="success">Success</vray-badge>
+          <vray-badge variant="warning">Warning</vray-badge>
+          <vray-badge variant="error">Error</vray-badge>
+          <vray-badge variant="info">Info</vray-badge>
+        </div>
+      </div>
+      
+      <div class="demo-item">
+        <div class="demo-label">不同尺寸</div>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <vray-badge size="sm">Small</vray-badge>
+          <vray-badge size="md">Medium</vray-badge>
+          <vray-badge size="lg">Large</vray-badge>
+        </div>
+      </div>
+      
+      <div class="demo-item">
+        <div class="demo-label">数字徽章</div>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <vray-badge count="5"></vray-badge>
+          <vray-badge count="99"></vray-badge>
+          <vray-badge count="100" max-count="99"></vray-badge>
+          <vray-badge count="0" show-zero></vray-badge>
+        </div>
+      </div>
+      
+      <div class="demo-item">
+        <div class="demo-label">点状徽章</div>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <vray-badge dot variant="primary"></vray-badge>
+          <vray-badge dot variant="success"></vray-badge>
+          <vray-badge dot variant="error"></vray-badge>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 卡片组件 -->
+  <div class="demo-section">
+    <h2>卡片组件 (Card)</h2>
+    
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">基础卡片</div>
+        <vray-card>
+          <h3>卡片标题</h3>
+          <p>这是卡片的内容区域，可以放置任何内容。</p>
+        </vray-card>
+      </div>
+      
+      <div class="demo-item">
+        <div class="demo-label">带头部和底部</div>
+        <vray-card>
+          <div slot="header">
+            <h3 style="margin: 0;">用户信息</h3>
+          </div>
+          <p>姓名：张三</p>
+          <p>邮箱：zhangsan@example.com</p>
+          <div slot="footer">
+            <vray-button size="sm">编辑</vray-button>
+            <vray-button size="sm" variant="error">删除</vray-button>
+          </div>
+        </vray-card>
+      </div>
+      
+      <div class="demo-item">
+        <div class="demo-label">可悬停卡片</div>
+        <vray-card hoverable>
+          <h3>悬停效果</h3>
+          <p>鼠标悬停时会有动画效果。</p>
+        </vray-card>
+      </div>
+      
+      <div class="demo-item">
+        <div class="demo-label">带边框卡片</div>
+        <vray-card bordered shadow="none">
+          <h3>边框卡片</h3>
+          <p>这个卡片有边框但没有阴影。</p>
+        </vray-card>
+      </div>
+    </div>
+  </div>
+
+  <!-- 进度条组件 -->
+  <div class="demo-section">
+    <h2>进度条组件 (Progress)</h2>
+    
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">线性进度条</div>
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <vray-progress percent="30" show-info></vray-progress>
+          <vray-progress percent="70" status="success" show-info></vray-progress>
+          <vray-progress percent="50" status="error" show-info></vray-progress>
+          <vray-progress percent="80" status="warning" show-info></vray-progress>
+        </div>
+      </div>
+      
+      <div class="demo-item">
+        <div class="demo-label">不同尺寸</div>
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <vray-progress size="sm" percent="60" show-info></vray-progress>
+          <vray-progress size="md" percent="60" show-info></vray-progress>
+          <vray-progress size="lg" percent="60" show-info></vray-progress>
+        </div>
+      </div>
+      
+      <div class="demo-item">
+        <div class="demo-label">圆形进度条</div>
+        <div style="display: flex; gap: 2rem; align-items: center;">
+          <vray-progress type="circle" percent="75" show-info></vray-progress>
+          <vray-progress type="circle" percent="100" status="success" show-info></vray-progress>
+          <vray-progress type="circle" percent="30" status="error" show-info></vray-progress>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 开关组件 -->
+  <div class="demo-section">
+    <h2>开关组件 (Switch)</h2>
+    
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">基础开关</div>
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <vray-switch>默认开关</vray-switch>
+          <vray-switch checked>已选中</vray-switch>
+          <vray-switch disabled>禁用状态</vray-switch>
+          <vray-switch checked disabled>禁用已选中</vray-switch>
+        </div>
+      </div>
+      
+      <div class="demo-item">
+        <div class="demo-label">不同尺寸</div>
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <vray-switch size="sm">小尺寸</vray-switch>
+          <vray-switch size="md">中等尺寸</vray-switch>
+          <vray-switch size="lg">大尺寸</vray-switch>
+        </div>
+      </div>
+      
+      <div class="demo-item">
+        <div class="demo-label">加载状态</div>
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <vray-switch loading>加载中</vray-switch>
+          <vray-switch loading checked>加载中已选中</vray-switch>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 头像组件 -->
+  <div class="demo-section">
+    <h2>头像组件 (Avatar)</h2>
+    
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">不同类型</div>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <vray-avatar src="https://via.placeholder.com/40" alt="用户头像"></vray-avatar>
+          <vray-avatar icon="user"></vray-avatar>
+          <vray-avatar text="张三"></vray-avatar>
+          <vray-avatar text="John Doe"></vray-avatar>
+        </div>
+      </div>
+      
+      <div class="demo-item">
+        <div class="demo-label">不同尺寸</div>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <vray-avatar size="xs" text="XS"></vray-avatar>
+          <vray-avatar size="sm" text="SM"></vray-avatar>
+          <vray-avatar size="md" text="MD"></vray-avatar>
+          <vray-avatar size="lg" text="LG"></vray-avatar>
+          <vray-avatar size="xl" text="XL"></vray-avatar>
+        </div>
+      </div>
+      
+      <div class="demo-item">
+        <div class="demo-label">不同形状</div>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <vray-avatar shape="circle" text="圆形"></vray-avatar>
+          <vray-avatar shape="square" text="方形"></vray-avatar>
+        </div>
+      </div>
+      
+      <div class="demo-item">
+        <div class="demo-label">头像组</div>
+        <vray-avatar-group max-count="3">
+          <vray-avatar text="用户1"></vray-avatar>
+          <vray-avatar text="用户2"></vray-avatar>
+          <vray-avatar text="用户3"></vray-avatar>
+          <vray-avatar text="用户4"></vray-avatar>
+          <vray-avatar text="用户5"></vray-avatar>
+        </vray-avatar-group>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 表单组件 -->
+  <div class="demo-section">
+    <h2>表单组件 (Form)</h2>
+    
+    <div class="demo-grid">
+      <div class="demo-item">
+        <div class="demo-label">基础表单</div>
+        <vray-form id="basic-form" layout="vertical">
+          <vray-form-item label="用户名" name="username" required help="请输入3-20个字符的用户名">
+            <vray-input name="username" placeholder="请输入用户名"></vray-input>
+          </vray-form-item>
+          
+          <vray-form-item label="邮箱" name="email" required help="请输入有效的邮箱地址">
+            <vray-input name="email" type="email" placeholder="请输入邮箱"></vray-input>
+          </vray-form-item>
+          
+          <vray-form-item label="密码" name="password" required help="密码长度至少6位">
+            <vray-input name="password" type="password" placeholder="请输入密码"></vray-input>
+          </vray-form-item>
+          
+          <vray-form-item label="性别" name="gender" required>
+            <vray-radio-group name="gender">
+              <vray-radio name="gender" value="male">男</vray-radio>
+              <vray-radio name="gender" value="female">女</vray-radio>
+              <vray-radio name="gender" value="other">其他</vray-radio>
+            </vray-radio-group>
+          </vray-form-item>
+          
+          <vray-form-item label="爱好" name="hobbies">
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <vray-checkbox name="hobbies" value="reading">阅读</vray-checkbox>
+              <vray-checkbox name="hobbies" value="music">音乐</vray-checkbox>
+              <vray-checkbox name="hobbies" value="sports">运动</vray-checkbox>
+              <vray-checkbox name="hobbies" value="travel">旅行</vray-checkbox>
+            </div>
+          </vray-form-item>
+          
+          <vray-form-item label="城市" name="city" required>
+            <vray-select name="city" placeholder="请选择城市">
+              <option value="beijing">北京</option>
+              <option value="shanghai">上海</option>
+              <option value="guangzhou">广州</option>
+              <option value="shenzhen">深圳</option>
+            </vray-select>
+          </vray-form-item>
+          
+          <vray-form-item label="接收通知" name="notifications">
+            <vray-switch name="notifications">接收邮件通知</vray-switch>
+          </vray-form-item>
+          
+          <vray-form-item label="个人简介" name="bio" help="最多200个字符">
+            <textarea name="bio" placeholder="请输入个人简介" style="width: 100%; min-height: 80px; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; font-family: inherit; resize: vertical;"></textarea>
+          </vray-form-item>
+          
+          <div class="form-actions" style="margin-top: 24px; display: flex; gap: 12px; justify-content: flex-end;">
+            <vray-button type="primary" onclick="submitForm('basic-form')">提交</vray-button>
+            <vray-button onclick="resetForm('basic-form')">重置</vray-button>
+            <vray-button onclick="validateForm('basic-form')">验证</vray-button>
+          </div>
+        </vray-form>
+      </div>
+      
+      <div class="demo-item">
+        <div class="demo-label">水平布局表单</div>
+        <vray-form id="horizontal-form" layout="horizontal" label-width="80px">
+          <vray-form-item label="姓名" name="name" required>
+            <vray-input name="name" placeholder="请输入姓名"></vray-input>
+          </vray-form-item>
+          
+          <vray-form-item label="年龄" name="age" required>
+            <vray-input name="age" type="number" placeholder="请输入年龄" min="1" max="120"></vray-input>
+          </vray-form-item>
+          
+          <vray-form-item label="职业" name="job">
+            <vray-select name="job" placeholder="请选择职业">
+              <option value="developer">开发工程师</option>
+              <option value="designer">设计师</option>
+              <option value="manager">产品经理</option>
+              <option value="other">其他</option>
+            </vray-select>
+          </vray-form-item>
+          
+          <vray-form-item label="状态" name="status">
+            <vray-radio-group name="status">
+              <vray-radio value="active">在职</vray-radio>
+              <vray-radio value="inactive">离职</vray-radio>
+            </vray-radio-group>
+          </vray-form-item>
+          
+          <div class="form-actions" style="margin-top: 24px; display: flex; gap: 12px; justify-content: flex-end;">
+            <vray-button type="primary" onclick="submitForm('horizontal-form')">提交</vray-button>
+            <vray-button onclick="resetForm('horizontal-form')">重置</vray-button>
+          </div>
+        </vray-form>
+      </div>
+      
+      <div class="demo-item">
+        <div class="demo-label">表单状态</div>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <vray-form id="disabled-form" disabled>
+            <vray-form-item label="禁用表单" name="disabled_field">
+              <vray-input name="disabled_field" value="这是禁用状态的表单" placeholder="禁用状态"></vray-input>
+            </vray-form-item>
+          </vray-form>
+          
+          <vray-form id="readonly-form" readonly>
+            <vray-form-item label="只读表单" name="readonly_field">
+              <vray-input name="readonly_field" value="这是只读状态的表单" placeholder="只读状态"></vray-input>
+            </vray-form-item>
+          </vray-form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 在适当位置添加 -->
+  <div class="demo-section">
+    <h2>Table 表格</h2>
+    
+    <h3>基础表格</h3>
+    <vray-table id="basic-table"></vray-table>
+    
+    <h3>带边框和斑马纹</h3>
+    <vray-table id="styled-table" striped bordered hoverable></vray-table>
+    
+    <h3>不同尺寸</h3>
+    <vray-table id="small-table" size="sm" striped></vray-table>
+    
+    <h3>加载状态</h3>
+    <vray-table id="loading-table" loading></vray-table>
+  </div>
+  
+  <script>
+  // 在页面加载完成后初始化表格数据
+  document.addEventListener('DOMContentLoaded', () => {
+    const columns = [
+      { key: 'id', title: 'ID', width: '80px', sortable: true },
+      { key: 'name', title: '姓名', sortable: true },
+      { key: 'age', title: '年龄', width: '100px', align: 'center', sortable: true },
+      { key: 'email', title: '邮箱' },
+      { 
+        key: 'status', 
+        title: '状态', 
+        width: '100px', 
+        align: 'center',
+        render: (value) => {
+          const color = value === 'active' ? '#10b981' : '#ef4444';
+          return `<span style="color: ${color}; font-weight: 600;">${value === 'active' ? '活跃' : '禁用'}</span>`;
+        }
+      },
+      {
+        key: 'actions',
+        title: '操作',
+        width: '120px',
+        align: 'center',
+        render: () => {
+          return '<button style="padding: 4px 8px; margin: 0 2px; border: 1px solid #d1d5db; background: white; border-radius: 4px; cursor: pointer;">编辑</button><button style="padding: 4px 8px; margin: 0 2px; border: 1px solid #ef4444; background: white; color: #ef4444; border-radius: 4px; cursor: pointer;">删除</button>';
+        }
+      }
+    ];
+    
+    const data = [
+      { id: 1, name: '张三', age: 25, email: 'zhangsan@example.com', status: 'active' },
+      { id: 2, name: '李四', age: 30, email: 'lisi@example.com', status: 'inactive' },
+      { id: 3, name: '王五', age: 28, email: 'wangwu@example.com', status: 'active' },
+      { id: 4, name: '赵六', age: 35, email: 'zhaoliu@example.com', status: 'active' },
+      { id: 5, name: '钱七', age: 22, email: 'qianqi@example.com', status: 'inactive' }
+    ];
+    
+    // 初始化基础表格
+    const basicTable = document.getElementById('basic-table');
+    basicTable.setColumns(columns);
+    basicTable.setData(data);
+    
+    // 初始化样式表格
+    const styledTable = document.getElementById('styled-table');
+    styledTable.setColumns(columns);
+    styledTable.setData(data);
+    
+    // 初始化小尺寸表格
+    const smallTable = document.getElementById('small-table');
+    smallTable.setColumns(columns.slice(0, 4)); // 只显示前4列
+    smallTable.setData(data);
+    
+    // 初始化加载状态表格
+    const loadingTable = document.getElementById('loading-table');
+    loadingTable.setColumns(columns);
+    loadingTable.setData([]);
+    
+    // 监听排序事件
+    basicTable.addEventListener('vray-sort', (event) => {
+      console.log('表格排序:', event.detail);
+    });
+  });
+  </script>
+  
+  <script type="module" src="/src/index.ts"></script>
+  <script>
+    // 等待组件加载完成
+    document.addEventListener('DOMContentLoaded', () => {
+      // 等待一段时间确保模块加载完成
+      setTimeout(() => {
+        // 初始化选择框选项
+        const selects = document.querySelectorAll('vray-select');
+      selects.forEach((select, index) => {
+        if (index === 0) {
+          // 第一个选择框
+          select.addOption('option1', '选项一');
+          select.addOption('option2', '选项二');
+          select.addOption('option3', '选项三');
+        } else if (index === 1) {
+          // 城市选择框
+          select.addOption('beijing', '北京');
+          select.addOption('shanghai', '上海');
+          select.addOption('guangzhou', '广州');
+          select.addOption('shenzhen', '深圳');
+        } else if (select.hasAttribute('multiple')) {
+          // 多选框
+          select.addOption('frontend', '前端开发');
+          select.addOption('backend', '后端开发');
+          select.addOption('mobile', '移动开发');
+          select.addOption('devops', 'DevOps');
+          select.addOption('design', 'UI/UX设计');
+        } else {
+          // 其他选择框
+          select.addOption('small', '小');
+          select.addOption('medium', '中');
+          select.addOption('large', '大');
+        }
+      });
+      
+      // 模态框事件
+      document.getElementById('open-modal-sm').addEventListener('click', () => {
+        document.getElementById('modal-sm').show();
+      });
+      
+      document.getElementById('open-modal-md').addEventListener('click', () => {
+        document.getElementById('modal-md').show();
+      });
+      
+      document.getElementById('open-modal-lg').addEventListener('click', () => {
+        document.getElementById('modal-lg').show();
+      });
+      
+      document.getElementById('open-modal-no-close').addEventListener('click', () => {
+        document.getElementById('modal-no-close').show();
+      });
+      
+      document.getElementById('close-modal-sm').addEventListener('click', () => {
+        document.getElementById('modal-sm').close();
+      });
+      
+      document.getElementById('close-modal-md').addEventListener('click', () => {
+        document.getElementById('modal-md').close();
+      });
+      
+      document.getElementById('close-modal-lg').addEventListener('click', () => {
+        document.getElementById('modal-lg').close();
+      });
+      
+      document.getElementById('force-close-modal').addEventListener('click', () => {
+        document.getElementById('modal-no-close').close();
+      });
+      
+      // Toast 事件
+      document.getElementById('show-success-toast').addEventListener('click', () => {
+        window.Toast.success('操作成功完成！');
+      });
+      
+      document.getElementById('show-error-toast').addEventListener('click', () => {
+        window.Toast.error('操作失败，请重试！');
+      });
+      
+      document.getElementById('show-warning-toast').addEventListener('click', () => {
+        window.Toast.warning('请注意检查输入内容！');
+      });
+      
+      document.getElementById('show-info-toast').addEventListener('click', () => {
+        window.Toast.info('这是一条信息提示。');
+      });
+      
+      document.getElementById('show-title-toast').addEventListener('click', () => {
+        window.Toast.success('保存成功', {
+          title: '系统提示',
+          duration: 4000
+        });
+      });
+      
+      document.getElementById('show-long-toast').addEventListener('click', () => {
+        window.Toast.info('这是一个长时间显示的通知，将在10秒后自动消失。', {
+          duration: 10000
+        });
+      });
+      
+      document.getElementById('show-no-close-toast').addEventListener('click', () => {
+        window.Toast.warning('这个通知不能手动关闭', {
+          closable: false,
+          duration: 5000
+        });
+      });
+      
+      document.getElementById('show-top-left-toast').addEventListener('click', () => {
+        window.Toast.info('左上角通知', { position: 'top-left' });
+      });
+      
+      document.getElementById('show-top-center-toast').addEventListener('click', () => {
+        window.Toast.info('顶部中央通知', { position: 'top-center' });
+      });
+      
+      document.getElementById('show-bottom-left-toast').addEventListener('click', () => {
+        window.Toast.info('左下角通知', { position: 'bottom-left' });
+      });
+      
+      document.getElementById('show-bottom-center-toast').addEventListener('click', () => {
+        window.Toast.info('底部中央通知', { position: 'bottom-center' });
+      });
+      
+      document.getElementById('show-multiple-toasts').addEventListener('click', () => {
+        window.Toast.success('第一个通知');
+        setTimeout(() => window.Toast.warning('第二个通知'), 500);
+        setTimeout(() => window.Toast.info('第三个通知'), 1000);
+        setTimeout(() => window.Toast.error('第四个通知'), 1500);
+      });
+      
+      document.getElementById('clear-all-toasts').addEventListener('click', () => {
+        window.Toast.clear();
+      });
+      }, 1000); // 延迟1秒确保模块加载完成
+    });
+    
+    // 全局事件监听器
+    document.addEventListener('vray-click', (e) => {
+      console.log('按钮被点击:', e.detail);
+    });
+    
+    document.addEventListener('vray-input', (e) => {
+      console.log('输入框值变化:', e.detail.value);
+    });
+    
+    document.addEventListener('vray-change', (e) => {
+      console.log('组件状态变化:', e.detail);
+    });
+    
+    document.addEventListener('vray-select', (e) => {
+      console.log('选择框选择:', e.detail);
+    });
+    
+    document.addEventListener('vray-modal-open', (e) => {
+      console.log('模态框打开:', e.detail);
+    });
+    
+    document.addEventListener('vray-modal-close', (e) => {
+      console.log('模态框关闭:', e.detail);
+    });
+    
+    document.addEventListener('vray-show', (e) => {
+      console.log('Toast显示:', e.detail);
+    });
+    
+    document.addEventListener('vray-close', (e) => {
+      console.log('Toast关闭:', e.detail);
+    });
+    
+    // 表单处理函数
+    function submitForm(formId) {
+      const form = document.getElementById(formId);
+      if (form && form.submit()) {
+        const data = form.getFormData();
+        console.log('表单提交成功:', data);
+        alert('表单提交成功！请查看控制台输出。');
+      } else {
+        console.log('表单验证失败');
+        alert('表单验证失败，请检查输入内容。');
+      }
+    }
+    
+    function resetForm(formId) {
+      const form = document.getElementById(formId);
+      if (form) {
+        form.reset();
+        console.log('表单已重置');
+      }
+    }
+    
+    function validateForm(formId) {
+      const form = document.getElementById(formId);
+      if (form) {
+        const result = form.validate();
+        console.log('验证结果:', result);
+        if (result.valid) {
+          alert('表单验证通过！');
+        } else {
+          alert('表单验证失败，请查看错误信息。');
+        }
+      }
+    }
+    
+    // 表单事件监听
+    document.addEventListener('vray-submit', (e) => {
+      console.log('表单提交事件:', e.detail);
+    });
+    
+    document.addEventListener('vray-reset', (e) => {
+      console.log('表单重置事件:', e.detail);
+    });
+  </script>
+</body>
+</html>
